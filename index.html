@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Impii Elitistae</title>
+<style>
+:root{--bg:#05030c;--p:#b66bff;--k:#ff5ce1;--c:#5cf2ff;--t:#e9e4f7;--m:#8d84a8}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font:17px/1.75 Inter,system-ui,sans-serif;overflow-x:hidden}
+canvas#fx{position:fixed;inset:0;z-index:0}
+.blob{position:fixed;border-radius:50%;filter:blur(110px);opacity:.38;z-index:0;animation:fl 18s ease-in-out infinite alternate;pointer-events:none}
+.b1{width:560px;height:560px;background:#7a2cff;left:-120px;top:-100px}.b2{width:480px;height:480px;background:#ff2fb8;right:-100px;top:40vh;animation-delay:-6s}.b3{width:420px;height:420px;background:#14c8ff;left:30vw;bottom:-160px;animation-delay:-11s}
+@keyframes fl{to{transform:translate(120px,80px) scale(1.25)}}
+nav{position:fixed;left:0;top:0;bottom:0;width:230px;padding:36px 26px;z-index:5;display:flex;flex-direction:column;gap:6px;border-right:1px solid #ffffff10;backdrop-filter:blur(14px);background:#05030c88}
+nav b{font-size:18px;letter-spacing:.04em;background:linear-gradient(90deg,var(--p),var(--k),var(--c));-webkit-background-clip:text;color:transparent;margin-bottom:22px;filter:drop-shadow(0 0 10px #b66bff88)}
+nav a{color:var(--m);text-decoration:none;font-size:14px;padding:6px 0 6px 14px;border-left:2px solid #ffffff14;transition:.35s}
+nav a:hover,nav a.on{color:#fff;border-color:var(--k);padding-left:22px;text-shadow:0 0 14px var(--k)}
+main{position:relative;z-index:2;margin-left:230px;padding:0 7vw 120px}
+section{min-height:70vh;padding:12vh 0 4vh;max-width:880px}
+section.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(48px,9vw,120px);line-height:.95;font-weight:800;letter-spacing:-.04em;background:linear-gradient(100deg,#fff,var(--p) 40%,var(--k) 70%,var(--c));background-size:200%;-webkit-background-clip:text;color:transparent;animation:g 8s linear infinite;filter:drop-shadow(0 0 28px #b66bff77)}
+@keyframes g{to{background-position:200%}}
+h2{font-size:clamp(30px,4vw,52px);letter-spacing:-.02em;margin-bottom:22px;text-shadow:0 0 30px #b66bff99}
+h3{font-size:19px;margin:34px 0 6px;color:var(--c);text-shadow:0 0 14px #5cf2ff66}
+p{color:#cfc8e4;margin:10px 0;max-width:68ch}
+.lead{font-size:21px;color:#e9e4f7}
+code,.cmd{font-family:ui-monospace,Consolas,monospace;color:var(--k);text-shadow:0 0 10px #ff5ce188;font-size:.92em}
+.btn{display:inline-block;margin-top:30px;padding:15px 38px;border-radius:99px;color:#fff;text-decoration:none;font-weight:600;background:linear-gradient(90deg,#7a2cff,#ff2fb8);box-shadow:0 0 30px #b66bffaa,0 0 80px #ff2fb855;transition:.3s;position:relative}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 0 50px #ff5ce1,0 0 110px #b66bff88}
+.reveal{opacity:0;transform:translateY(40px);filter:blur(8px);transition:1s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none;filter:none}
+.row{padding:12px 0;border-bottom:1px solid #ffffff0f;transition:.3s}
+.row:hover{padding-left:12px;border-color:var(--p);background:linear-gradient(90deg,#b66bff14,transparent)}
+.row code{display:block;margin-bottom:2px}.row small{color:var(--m);display:block}
+.calc{margin-top:20px;padding:22px 0;border-top:1px solid #b66bff55;border-bottom:1px solid #b66bff55}
+.f{display:flex;flex-wrap:wrap;gap:14px 18px}
+label{font-size:12px;color:var(--m);display:flex;flex-direction:column;gap:3px}
+input,select{background:#0000;border:0;border-bottom:1px solid #ffffff33;color:#fff;font:15px ui-monospace,monospace;padding:4px 2px;width:84px;outline:0;transition:.3s}
+select{width:100px}option{background:#12081f}
+input:focus,select:focus{border-color:var(--k);box-shadow:0 8px 14px -10px var(--k)}
+.res{margin-top:18px;font:15px/1.9 ui-monospace,monospace;color:#cfc8e4}
+.res b{color:#fff;text-shadow:0 0 14px var(--c);font-size:1.25em}
+.mini{background:none;border:1px solid #ffffff33;color:var(--t);border-radius:99px;padding:5px 14px;cursor:pointer;margin:12px 8px 0 0;font-size:13px;transition:.3s}
+.mini:hover{border-color:var(--k);box-shadow:0 0 18px var(--k)}
+pre{font:14px/1.6 ui-monospace,monospace;color:#d9ccff;overflow:auto;padding:16px 0;border-left:2px solid var(--p);padding-left:18px;margin:14px 0;text-shadow:0 0 8px #b66bff55}
+.note{color:var(--m);font-size:14px}
+@media(max-width:800px){nav{position:static;width:auto;flex-direction:row;flex-wrap:wrap;border:0}main{margin:0}}
+</style></head><body>
+<canvas id="fx"></canvas><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<nav><b>IMPII ELITISTAE</b><a href="#top">Плагин</a><a href="#calc">Калькулятор</a><a href="#mech">Механики</a><a href="#cmd">Команды</a><a href="#set">Параметры /ie set</a><a href="#admin">Для админа</a></nav>
+<main>
+<section class="hero" id="top"><h1>Impii<br>Elitistae</h1>
+<p class="lead reveal">Элитры, дыхание дракона и штрафы за полёт на фейерверках. Каждый разгон стоит бутылок и прочности — а элитры из Энда приходят уже потрёпанными.</p>
+<div><a class="btn" href="ImpiiElitistae-1.0.0.jar" download>Скачать · v1.0.0</a></div>
+<p class="note reveal">Minecraft 1.21 · Paper/Spigot · author: impii</p></section>
+
+<section id="calc"><h2 class="reveal">Калькулятор</h2>
+<p class="note reveal">Значения тестовые и могут отличаться от тех, что установлены на вашем сервере. Впишите свои.</p>
+<div class="calc reveal"><div class="f" id="cf"></div>
+<button class="mini" id="roll">бросить случайно</button><button class="mini" id="l1">ур.1</button><button class="mini" id="l2">ур.2</button><button class="mini" id="l3">ур.3</button>
+<div class="res" id="res"></div></div>
+<p class="reveal"><code>итог = base + base × roll</code> &nbsp; <code>roll ∈ [mult-min; mult-max]</code><br><code>гасится = round₁(итог × absorb% / 100)</code><br><code>бутылки = round₂(гасится / bottle-points)</code><br><code>прочность = итог − гасится</code></p></section>
+
+<section id="mech"><h2 class="reveal">Механики</h2>
+<p class="reveal">При разгоне фейерверком плагин берёт базу штрафа по силе полёта (1, 2 или 3) и умножает её на случайное целое из заданного диапазона. Фейерверк выше максимального уровня считается как максимальный.</p>
+<p class="reveal">Затем бутылки дыхания дракона гасят заданный процент штрафа. Пример: <code>3 + (10 × 3) = 33</code>. 90% от 33 — это 29,7, округляем вверх до 30. Делим на 5 — получаем 6, округляем вниз: 6 бутылок. Очков на бутылки сверх этого не уходит. Остаток штрафа (3) снимается с прочности элитр.</p>
+<p class="reveal">Элитры никогда не исчезают: ниже <code>min-durability-left</code> прочность не падает, они просто «сломаны», и в таком состоянии летать нельзя. Чинятся фантомными мембранами на наковальне, зачаровать можно только целые элитры. Элитры из сундуков и рамок кораблей Энда появляются с прочностью 15–45%.</p>
+<p class="reveal">Плагин ведёт статистику игроков и показывает топы по десяти категориям.</p></section>
+
+<section id="cmd"><h2 class="reveal">Команды</h2><div id="cmds"></div>
+<h3>Алиасы и права</h3><div id="perms"></div></section>
+
+<section id="set"><h2 class="reveal">Параметры <span class="cmd">/ie set</span></h2>
+<p class="reveal">Формат: <code>/ie set &lt;путь&gt; &lt;значение&gt;</code>. Изменение пишется в config.yml; если правили файл руками — выполните <code>/ie reload</code>.</p><div id="params"></div></section>
+
+<section id="admin"><h2 class="reveal">Для техадмина</h2><div id="adm"></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const C=[["/ie info","Информация о плагине, ссылка на сайт (если задан website-url) — impii.info"],["/ie top [категория]","Топ игроков по категории, размер задаёт stats.top-size — impii.top"],["/ie avg","Средние значения по статистике — impii.top"],["/ie help","Список подкоманд"],["/ie set <путь> <значение>","Меняет любое значение конфига и сохраняет его — impii.admin"],["/ie reload","Перечитывает config.yml после ручной правки — impii.admin"],["/ie toggle <категория>","Включает или отключает категорию топа — impii.admin"],["/ie save","Принудительно сохраняет статистику (сообщение «Сохранено.») — impii.admin"]];
+$('#cmds').innerHTML=C.map(c=>`<div class="row reveal"><code>${c[0].replace(/</g,'&lt;')}</code><small>${c[1]}</small></div>`).join('');
+$('#perms').innerHTML=[["impii.info","все игроки (default: true)"],["impii.top","все игроки (default: true)"],["impii.admin","только операторы (default: op)"],["impii.bypass","полёт без штрафов (default: false)"],["Алиасы","/ie, /impii, /elitistae"]].map(c=>`<div class="row reveal"><code>${c[0]}</code><small>${c[1]}</small></div>`).join('');
+const P=[
+["enabled","true / false","Включает или выключает весь плагин."],
+["prefix","строка, коды &","Префикс всех сообщений плагина в чате."],
+["website-url","ссылка","Адрес сайта; показывается кликабельным в /ie info. Пусто — не показывается."],
+["flight.require-dragon-breath","true / false","Требовать бутылки дыхания дракона для разгона. При false разгон возможен без них, штраф идёт на прочность."],
+["flight.min-bottles-to-boost","число","Минимум бутылок в инвентаре для разгона. Если бутылок меньше — разгон отменяется."],
+["flight.cancel-if-not-enough-bottles","true / false","Отменять разгон, если бутылок меньше, чем нужно по расчёту (сообщение not-enough-bottles)."],
+["flight.return-glass-bottle","true / false","Возвращать пустую стеклянную бутылку после списания."],
+["flight.max-firework-level","1–3","Максимальный учитываемый уровень фейерверка; выше считается как этот."],
+["flight.levels.<1|2|3>.base","число","База штрафа для силы полёта 1/2/3."],
+["flight.levels.<1|2|3>.mult-min","целое","Нижняя граница случайного множителя."],
+["flight.levels.<1|2|3>.mult-max","целое","Верхняя граница случайного множителя. Итог = base + base × случайное(min..max)."],
+["penalty.absorb-percent","0–100","Какой процент штрафа гасят бутылки."],
+["penalty.bottle-points","число","Сколько единиц штрафа гасит одна бутылка."],
+["penalty.absorb-rounding","CEIL / FLOOR / ROUND","Округление гасимого штрафа после применения процента."],
+["penalty.bottles-rounding","CEIL / FLOOR / ROUND","Округление количества бутылок после деления на bottle-points."],
+["penalty.min-durability-left","число","Прочность, ниже которой элитры не опускаются (1 — «сломаны», но целы)."],
+["display.actionbar-enabled","true / false","Показывать расход в экшн-баре."],
+["display.actionbar-format","строка","Шаблон; плейсхолдеры {bottles} {durability} {left} {max} {level} {total} {have}."],
+["display.broken-title-enabled","true / false","Показывать заголовок при поломке элитр."],
+["elytra.broken-loot.enabled","true / false","Элитры из лута получают случайную прочность."],
+["elytra.broken-loot.min-percent / max-percent","0–100","Диапазон остаточной прочности найденных элитр, %."],
+["elytra.broken-loot.only-in-end","true / false","Применять только в Энде."],
+["elytra.broken-loot.item-frames","true / false","Обрабатывать элитры в рамках кораблей Энда."],
+["elytra.broken-loot.chests","true / false","Обрабатывать сундуки с лутом."],
+["elytra.repair.membrane-percent","0–100","Сколько % прочности восстанавливает 1 фантомная мембрана."],
+["elytra.repair.anvil-level-cost","число","Стоимость ремонта на наковальне в уровнях опыта."],
+["elytra.enchant-only-intact","true / false","Зачаровывать можно только неповреждённые элитры."],
+["stats.save-interval-seconds","секунды","Период автосохранения статистики."],
+["stats.top-size","число","Количество строк в топе."],
+["stats.categories.<id>.enabled","true / false","Включает категорию (то же, что /ie toggle)."],
+["stats.categories.<id>.title","строка","Название категории в топе."],
+["messages.<ключ>","строка, коды &","Любое сообщение: no-permission, unknown, no-bottles, not-enough-bottles ({need} {have}), elytra-broken, elytra-just-broken, enchant-damaged, category-disabled, no-data, reloaded, saved."]];
+$('#params').innerHTML=P.map(c=>`<div class="row reveal"><code>${c[0]}</code><small><b style="color:#fff;font-weight:500">${c[1]}</b> — ${c[2]}</small></div>`).join('');
+const cats=["bottles","durability","boosts","penalty_total","max_penalty","level1_boosts","level2_boosts","level3_boosts","elytras_broken","membranes_used"];
+const A=[["Установка","Положите jar в plugins/, перезапустите сервер. Требуется api-version 1.21. Конфиг создаётся в plugins/ImpiiElitistae/config.yml."],
+["Сайт","Выложите site/index.html на любой статический хостинг и укажите адрес: /ie set website-url https://…"],
+["Применение правок","Через /ie set — сразу; руками в файле — затем /ie reload. Статистика сохраняется каждые stats.save-interval-seconds секунд и при /ie save."],
+["Категории топа",cats.join(", ")+". Отключаются командой /ie toggle <категория>."],
+["Права","Выдавайте impii.admin только доверенным. impii.bypass снимает штрафы полностью — подходит для тестеров и стаффа. Пример LuckPerms: lp user Nick permission set impii.bypass true"],
+["Настройка баланса","Главные рычаги: диапазоны mult-min/mult-max по уровням, absorb-percent и bottle-points. Чем выше bottle-points — тем меньше бутылок уходит. Проверяйте значения калькулятором выше, подставив свои числа."],
+["Режим без бутылок","require-dragon-breath: false — бутылки необязательны. Тогда вместе с min-bottles-to-boost: 1 ориентируйтесь на cancel-if-not-enough-bottles, чтобы либо отменять разгон, либо пускать остаток на прочность."],
+["Лут Энда","broken-loot срабатывает на сундуках и рамках; only-in-end ограничивает мир. Для уже сгенерированных чанков поведение определяется при открытии/взаимодействии."],
+["Сообщения и цвета","Используются коды &. Префикс добавляется ко всем сообщениям. Плейсхолдеры работают только там, где указаны."],
+["Диагностика","Нет реакции на команду — проверьте права и enabled. Сообщение «Неизвестная подкоманда» — см. /ie help. Ошибка YAML после ручной правки: проверьте отступы и кавычки у ключей уровней \"1\", \"2\", \"3\"."]];
+$('#adm').innerHTML=A.map(c=>`<div class="row reveal"><h3 style="margin:0 0 4px">${c[0]}</h3><small style="color:#cfc8e4;font-size:16px">${c[1]}</small></div>`).join('')+`<pre class="reveal">flight:\n  levels:\n    "1": {base: 3, mult-min: 8, mult-max: 11}\npenalty:\n  absorb-percent: 90\n  bottle-points: 5\n  absorb-rounding: CEIL\n  bottles-rounding: FLOOR</pre>`;
+// calculator
+const F=[["base",3],["min",8],["max",11],["roll",10],["absorb %",90],["points/бут.",5]];
+$('#cf').innerHTML=F.map((f,i)=>`<label>${f[0]}<input type="number" id="i${i}" value="${f[1]}"></label>`).join('')+`<label>округл. %<select id="r1"><option>CEIL<option>FLOOR<option>ROUND</select></label><label>округл. бут.<select id="r2"><option>FLOOR<option>CEIL<option>ROUND</select></label>`;
+$('#r2').value='FLOOR';
+const R=(m,v)=>m=='CEIL'?Math.ceil(v-1e-9):m=='FLOOR'?Math.floor(v+1e-9):Math.round(v);
+function calc(){const v=[...Array(6).keys()].map(i=>+$('#i'+i).value);const [b,mn,mx,r,a,p]=v;
+const t=b+b*r,ab=R($('#r1').value,t*a/100),bt=p>0?R($('#r2').value,ab/p):0,d=t-ab;
+$('#res').innerHTML=`${b} + (${r}×${b}) = <b>${t}</b><br>${a}% от ${t} = ${+(t*a/100).toFixed(3)} → ${$('#r1').value} → <b>${ab}</b><br>${ab} / ${p} = ${+(ab/Math.max(p,1e-9)).toFixed(3)} → ${$('#r2').value} → <b>${bt}</b> бут.<br>прочность: ${t} − ${ab} = <b>${d}</b>`}
+document.querySelectorAll('#cf input,#cf select').forEach(e=>e.oninput=calc);
+$('#roll').onclick=()=>{const mn=+$('#i1').value,mx=+$('#i2').value;$('#i3').value=mn+Math.floor(Math.random()*(mx-mn+1));calc()};
+const LV={1:[3,8,11],2:[5,10,15],3:[7,13,20]};
+[1,2,3].forEach(l=>$('#l'+l).onclick=()=>{[0,1,2].forEach(i=>$('#i'+i).value=LV[l][i]);$('#i3').value=LV[l][1];calc()});
+calc();
+// reveal + nav
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+const secs=[...document.querySelectorAll('section')];
+addEventListener('scroll',()=>{let c=secs[0].id;secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)c=s.id});document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+c))});
+// particles
+const cv=$('#fx'),x=cv.getContext('2d');let W,H;const M={x:-999,y:-999};
+const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};rs();addEventListener('resize',rs);
+addEventListener('mousemove',e=>{M.x=e.clientX;M.y=e.clientY});
+const cols=['#b66bff','#ff5ce1','#5cf2ff','#ffffff'];
+const N=Array.from({length:130},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.8+.4,c:cols[Math.random()*4|0],ph:Math.random()*6}));
+let T=0;(function L(){T+=.02;x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+for(const p of N){const dx=p.x-M.x,dy=p.y-M.y,d=Math.hypot(dx,dy);if(d<160){p.vx+=dx/d*.05;p.vy+=dy/d*.05}
+p.vx*=.985;p.vy*=.985;p.x+=p.vx+Math.sin(T+p.ph)*.15;p.y+=p.vy+Math.cos(T+p.ph)*.15;
+if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+x.shadowBlur=14;x.shadowColor=p.c;x.fillStyle=p.c;x.globalAlpha=.5+.5*Math.sin(T*2+p.ph);x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
+x.shadowBlur=0;
+for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<90){x.globalAlpha=(1-d/90)*.25;x.strokeStyle='#b66bff';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+const g=x.createRadialGradient(M.x,M.y,0,M.x,M.y,200);g.addColorStop(0,'#ff5ce133');g.addColorStop(1,'#0000');x.globalAlpha=1;x.fillStyle=g;x.fillRect(0,0,W,H);
+requestAnimationFrame(L)})();
+</script></body></html>
